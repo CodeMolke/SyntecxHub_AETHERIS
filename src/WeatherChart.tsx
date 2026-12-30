@@ -1,0 +1,7 @@
+import {AreaChart,Area,XAxis,YAxis,CartesianGrid,Tooltip,ResponsiveContainer} from 'recharts';
+import {temp,timeOf,type Hour} from './weather';
+export default function WeatherChart({hours,unit}:{hours:Hour[];unit:'C'|'F'}){
+ const data=hours.map(h=>({label:timeOf(h.time).replace(':00',''),temperature:temp(h.temp,unit),precip:h.precip}));
+ if(!data.length)return <div className="empty">No forecast points available.</div>;
+ return <div className="chart" aria-label="Temperature trend chart" role="img"><ResponsiveContainer width="100%" height={190}><AreaChart data={data} margin={{top:13,right:8,bottom:0,left:-19}}><defs><linearGradient id="temperatureFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#69d4ef" stopOpacity={.30}/><stop offset="100%" stopColor="#69d4ef" stopOpacity={0}/></linearGradient></defs><CartesianGrid vertical={false} stroke="var(--grid)" strokeDasharray="3 5"/><XAxis dataKey="label" tick={{fontSize:10,fill:'var(--muted)'}} minTickGap={26} tickLine={false} axisLine={false}/><YAxis tickFormatter={n=>n+'°'} tick={{fontSize:10,fill:'var(--muted)'}} axisLine={false} tickLine={false} domain={['dataMin - 2','dataMax + 2']}/><Tooltip contentStyle={{background:'var(--panel)',border:'1px solid var(--border)',borderRadius:12,color:'var(--text)'}} formatter={(v:number)=>[v+'°'+unit,'Temperature']} labelStyle={{color:'var(--muted)'}}/><Area type="monotone" dataKey="temperature" stroke="var(--accent)" strokeWidth={2.5} fill="url(#temperatureFill)" activeDot={{r:5}} isAnimationActive={false}/></AreaChart></ResponsiveContainer></div>;
+}
